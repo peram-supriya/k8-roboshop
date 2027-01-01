@@ -1,12 +1,12 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: catalogue
+  name: redis
   namespace: roboshop
   labels:
     project: roboshop
     tier: db
-    component: catalogue 
+    component: redis 
 
 spec:
   replicas: 1
@@ -14,34 +14,34 @@ spec:
     matchLabels:
       project: roboshop
       tier: db
-      component: catalogue
+      component: redis
   #This is pod definition, pod is subset of replicaset 
   template:
     metadata:
       labels:
         project: roboshop
         tier: db
-        component: catalogue
+        component: redis
     spec:
       containers:
-      - name: catalogue
+      - name: redis
         image: redis:7.0   
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: catalogue
+  name: redis
   namespace: roboshop
   labels:
     project: roboshop
     tier: db
-    component: catalogue
+    component: redis
 spec:
   selector:
     # lables are used as selector
     project: roboshop
     tier: db
-    component: catalogue
+    component: redis
   ports:
   - protocol: TCP
     port: 5679 #service port
