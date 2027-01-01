@@ -44,5 +44,5 @@ spec:
     component: redis
   ports:
   - protocol: TCP
-    port: 5679 #service port
-    targetPort: 5679 #cotainerPort 
+    port: 6379 #service port
+    targetPort: 6379 #cotainerPort 
